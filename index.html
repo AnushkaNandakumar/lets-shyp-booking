@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Let’s Shyp – Package Delivery</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="container">
+  <h1 class="brand">Let’s <span>Shyp</span></h1>
+<p class="subtitle">Fast • Reliable • Same-Day Package Delivery</p>
+
+
+  <!-- STEP INDICATOR -->
+  <div class="steps">
+    <span class="active">1. Address</span>
+    <span>2. Package</span>
+    <span>3. Pricing</span>
+    <span>4. Checkout</span>
+    <span>5. Done</span>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="step active" id="step1">
+    <h2>Pickup & Drop Details</h2>
+
+    <label>Pickup Address *</label>
+    <input type="text" id="pickup" placeholder="Enter pickup location">
+
+    <label>Drop Address *</label>
+    <input type="text" id="drop" placeholder="Enter drop location">
+
+    <label>Delivery Instructions (optional)</label>
+    <textarea id="notes"></textarea>
+
+    <button disabled id="toStep2">Next</button>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step" id="step2">
+    <h2>Package Details</h2>
+
+    <label>Package Weight (kg) *</label>
+    <input type="number" id="weight" placeholder="Max 20kg">
+
+    <small id="weightHint">Max allowed weight is 20kg</small>
+
+    <button class="back">Back</button>
+    <button disabled id="toStep3">Next</button>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="step" id="step3">
+    <h2>Pricing & Summary</h2>
+
+    <div class="summary"></div>
+
+    <button class="back">Edit</button>
+    <button id="toStep4">Continue</button>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="step" id="step4">
+    <h2>Checkout</h2>
+
+    <label>Name *</label>
+    <input type="text" id="name">
+
+    <label>Phone *</label>
+    <input type="text" id="phone" placeholder="10-digit number">
+
+    <button class="back">Back</button>
+    <button id="placeOrder">Place Booking</button>
+
+    <div class="loading">Placing booking...</div>
+  </div>
+
+  <!-- STEP 5 -->
+  <div class="step" id="step5">
+    <h2>Booking Confirmed 🎉</h2>
+    <p>Your booking reference:</p>
+    <h3 id="bookingId"></h3>
+    <p>You can track your order or place a new booking.</p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
